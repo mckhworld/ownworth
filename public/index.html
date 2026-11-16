@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OwnWorth — App Store Information: Privacy, Terms & Support</title>
+<meta name="robots" content="index,follow">
+<style>
+  :root{--bg:#0b1220;--panel:#111c31;--line:#233250;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#34d399;--warn:#fbbf24;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;line-height:1.65;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px;}
+  header{border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:32px;}
+  header .brand{font-weight:700;font-size:18px;}
+  header a{color:var(--accent);text-decoration:none;font-size:14px;}
+  h1{font-size:30px;margin-bottom:6px;}
+  .lede{color:var(--muted);margin-bottom:36px;}
+  h2{font-size:21px;margin:40px 0 12px;}
+  h3{font-size:15px;margin:18px 0 6px;}
+  p,li{font-size:14.5px;color:#cbd5e1;}
+  ul{margin:0 0 12px 22px;}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;}
+  .draft{border-color:var(--warn);}
+  .draft::before{content:"USD prices shown; the App Store charges in your local currency at the displayed equivalent";display:block;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+  .ph{color:var(--warn);font-weight:700;}
+  .compliance td:first-child{color:var(--muted);width:240px;}
+  footer{margin:56px 0 40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;}
+  a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <span class="brand">💰 OwnWorth</span>
+    <a href="../index.html">← OwnWorth features</a>
+  </div>
+</header>
+
+<h1>App Store information</h1>
+<p class="lede">Privacy policy, terms of use, subscription disclosure, data deletion, and support for OwnWorth on iOS. This page provides the URLs required by App Store Connect and the App Store Review Guidelines. Support contact: <span class="ph">[[SUPPORT_EMAIL]]</span> — published here shortly.</p>
+
+<h2>1. About the app</h2>
+<div class="panel">
+  <p><strong>OwnWorth</strong> is a personal net-worth tracker for iPhone. It records balance snapshots per account — bank, time deposit, brokerage, crypto, e-wallet — rolls them up in your chosen base currency across any number of currencies, and projects future net worth from scheduled plans and deposit maturities. It is <em>not</em> a bank, does not connect to financial institutions, and does not give financial advice.</p>
+  <p>Languages at launch: English, Traditional Chinese (Hong Kong and Taiwan wordings), Simplified Chinese. The app follows your iOS system language and can be changed in Settings.</p>
+</div>
+
+<h2>2. Subscription disclosure <span style="font-size:12px;color:var(--warn)">(App Store Review 3.1(b))</span></h2>
+<div class="panel draft">
+  <table>
+    <tr><th>Tier</th><th>Includes</th><th>Price (USD-anchored)</th></tr>
+    <tr><td><strong>Free</strong></td><td>1 workspace · all accounts, snapshots, holdings, manual rates, charts, import, JSON export/import, widget, Face ID lock</td><td>US$0</td></tr>
+    <tr><td><strong>Pro</strong></td><td>Free + forecast charts, Google Drive sync &amp; sharing, <strong>unlimited workspaces</strong> (single paid tier)</td><td>US$2.99 / month · US$29.99 / year — the App Store displays the local-currency equivalent at purchase</td></tr>
+  </table>
+  <ul>
+    <li>Payment is charged to your Apple Account at confirmation of purchase.</li>
+    <li><strong>7-day free trial</strong> on annual purchases; the subscription auto-renews unless cancelled at least 24 hours before the end of the trial or current period.</li>
+    <li>Account is charged for renewal within 24 hours prior to the end of the current period at the selected plan's price.</li>
+    <li>Subscriptions can be managed and cancelled by the user in iPhone Settings → Apple Account → Subscriptions.</li>
+    <li>App Store family sharing is enabled on the paid tier.</li>
+    <li>Lapsing subscriptions never delete data: locked features become read-only or hidden, and JSON export remains free forever.</li>
+  </ul>
+</div>
+
+<h2>3. Privacy policy <span style="font-size:12px;color:var(--warn)">(Review 5.1.1)</span></h2>
+<div class="panel">
+  <h3>What we collect</h3>
+  <p><strong>We collect no personal data.</strong> In App Privacy label terms: <strong>Data Not Collected</strong>. There is no developer backend, no account system, no analytics, no advertising, and no third-party trackers in the app.</p>
+  <ul>
+    <li>All financial records live on your device (and in your own Google Drive file if you enable sync — a file in <em>your</em> Drive that we cannot access).</li>
+    <li>Purchases are processed by Apple through StoreKit; we receive only the entitlement status Apple provides, not your identity or payment details.</li>
+    <li>Statement text you paste or share is processed entirely on-device by Apple's Foundation Models; nothing is uploaded by us.</li>
+    <li>The app makes no network requests containing your financial content.</li>
+  </ul>
+  <h3>Data deletion</h3>
+  <p>The app requires no account, so there is no server-side record to delete. You can delete everything at any time: delete a workspace in Settings, delete your Google Drive file directly, or uninstall the app — all local data is removed with it. JSON export lets you keep a copy first.</p>
+  <h3>Contact (data protection)</h3>
+  <p><span class="ph">[[SUPPORT_EMAIL]]</span> · Operator: <strong>MCKH</strong> (developer display name; the seller name on the App Store is the legal name of the Apple Developer account)</p>
+</div>
+
+<h2>4. Terms of use <span style="font-size:12px;color:var(--warn)">(Review 3.2.2)</span></h2>
+<div class="panel">
+  <ul>
+    <li><strong>Licence.</strong> A personal, non-transferable licence to use the app on Apple platforms under <strong>Apple's Standard EULA</strong> (custom terms declined — simplest compliant choice for a solo developer).</li>
+    <li><strong>No financial advice.</strong> All figures are computations of data <em>you</em> enter. Rates you enter manually are your responsibility. The app does not provide investment, tax, or accounting advice.</li>
+    <li><strong>No warranty of accuracy.</strong> Net worth and forecasts are derived from your snapshots, plans, and rates; they are informational only.</li>
+    <li><strong>Third-party services.</strong> Google Drive sync is subject to Google's terms; availability is not guaranteed.</li>
+    <li>Support: <span class="ph">[[SUPPORT_EMAIL]]</span></li>
+  </ul>
+</div>
+
+<h2>5. Support</h2>
+<div class="panel">
+  <p>Support URL for App Store Connect: <strong>https://mckhworld.github.io/ownworth/public/</strong> (this page).</p>
+  <p>Privacy policy URL: <strong>https://mckhworld.github.io/ownworth/public/</strong> (this page, section 3 — hosted permanently on GitHub Pages since 2026-11-16).</p>
+</div>
+
+<h2>6. Compliance summary (App Store Connect checklist)</h2>
+<div class="panel compliance">
+  <table>
+    <tr><td>Age rating</td><td>4+ — no UGC, no horror/fear, no realistic war, no gambling, no profanity, no unrestricted web access.</td></tr>
+    <tr><td>App Privacy</td><td>Data Not Collected (see section 3).</td></tr>
+    <tr><td>Account deletion (5.1.1(v))</td><td>No app account exists; full local + Drive data deletion documented in section 3.</td></tr>
+    <tr><td>Export compliance</td><td>Uses only standard OS/HTTPS encryption — qualifies for exempt self-classification; no proprietary crypto.</td></tr>
+    <tr><td>Advertising / tracking</td><td>None. No ATT prompt needed (no tracking).</td></tr>
+    <tr><td>Subscription disclosure in app</td><td>The paywall shows tier names, durations, prices, trial terms, and links to this privacy policy and terms.</td></tr>
+  </table>
+</div>
+
+<footer>
+  OwnWorth · operated by <strong>MCKH</strong> · <span class="ph">[[SUPPORT_EMAIL]]</span>
+</footer>
+
+</div>
+</body>
+</html>

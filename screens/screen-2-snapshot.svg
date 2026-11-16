@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 780" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <rect x="5" y="5" width="380" height="770" rx="42" fill="#0b1220" stroke="#233250"/>
+  <rect x="150" y="16" width="90" height="22" rx="11" fill="#000"/>
+  <g fill="#e2e8f0" font-size="13" font-weight="600">
+    <text x="36" y="42">9:41</text>
+    <rect x="320" y="31" width="26" height="12" rx="3" fill="none" stroke="#e2e8f0"/><rect x="322" y="33" width="18" height="8" rx="1.5" fill="#e2e8f0"/>
+  </g>
+
+  <text x="24" y="96" fill="#38bdf8" font-size="20">‹</text>
+  <text x="44" y="96" fill="#e2e8f0" font-size="19" font-weight="700">IB Brokerage</text>
+  <rect x="306" y="76" width="60" height="26" rx="13" fill="#16233d" stroke="#334155"/>
+  <text x="336" y="93" fill="#86efac" font-size="12" font-weight="600" text-anchor="middle">USD</text>
+
+  <text x="24" y="136" fill="#94a3b8" font-size="12" font-weight="600">BALANCE AS OF</text>
+  <rect x="24" y="146" width="342" height="46" rx="12" fill="#16233d" stroke="#334155"/>
+  <text x="42" y="175" fill="#e2e8f0" font-size="15">Fri, 15 Nov 2026</text>
+  <text x="344" y="175" fill="#64748b" font-size="14">▾</text>
+
+  <rect x="24" y="210" width="342" height="112" rx="14" fill="#101a30" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="42" y="238" fill="#94a3b8" font-size="12" font-weight="600">BALANCE (USD)</text>
+  <text x="42" y="290" fill="#f8fafc" font-size="38" font-weight="800">18,450.00</text>
+  <rect x="228" y="262" width="2.5" height="34" fill="#38bdf8"/>
+
+  <!-- holdings suggestion -->
+  <rect x="24" y="340" width="342" height="96" rx="14" fill="rgba(56,189,248,0.07)" stroke="#38bdf8"/>
+  <text x="42" y="366" fill="#38bdf8" font-size="12" font-weight="700">SUGGESTED FROM HOLDINGS</text>
+  <text x="42" y="388" fill="#94a3b8" font-size="12">100 × AAPL @ 179.25 + 25.00 cash</text>
+  <text x="42" y="414" fill="#e2e8f0" font-size="17" font-weight="700">USD 18,450.00</text>
+  <text x="42" y="430" fill="#64748b" font-size="10">BTC priced by your manual rate — no live feed needed</text>
+  <rect x="286" y="376" width="64" height="32" rx="16" fill="#38bdf8"/>
+  <text x="318" y="397" fill="#04121f" font-size="13" font-weight="700" text-anchor="middle">Use</text>
+
+  <text x="24" y="466" fill="#64748b" font-size="11">Balance snapshots are the source of truth —</text>
+  <text x="24" y="482" fill="#64748b" font-size="11">transactions are reference only and never change it.</text>
+
+  <!-- history -->
+  <text x="24" y="518" fill="#94a3b8" font-size="12" font-weight="600">LAST 6 SNAPSHOTS</text>
+  <g fill="#23456b">
+    <rect x="36"  y="580" width="34" height="46" rx="5"/>
+    <rect x="90"  y="566" width="34" height="60" rx="5"/>
+    <rect x="144" y="572" width="34" height="54" rx="5"/>
+    <rect x="198" y="548" width="34" height="78" rx="5"/>
+    <rect x="252" y="556" width="34" height="70" rx="5"/>
+  </g>
+  <rect x="306" y="538" width="34" height="88" rx="5" fill="#38bdf8"/>
+  <g fill="#64748b" font-size="9" text-anchor="middle">
+    <text x="53" y="642">Jun</text><text x="107" y="642">Jul</text><text x="161" y="642">Aug</text>
+    <text x="215" y="642">Sep</text><text x="269" y="642">Oct</text><text x="323" y="642" fill="#38bdf8">today</text>
+  </g>
+
+  <rect x="24" y="666" width="342" height="52" rx="14" fill="#38bdf8"/>
+  <text x="195" y="698" fill="#04121f" font-size="16" font-weight="800" text-anchor="middle">Save snapshot</text>
+</svg>

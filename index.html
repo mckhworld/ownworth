@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OwnWorth — Net worth, projected.</title>
+<meta name="description" content="iOS net worth tracker: balance snapshots as source of truth, multi-currency with manual effective-dated rates, Apple Intelligence import, forecast charts, Google Drive sync.">
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111c31; --panel2:#16233d; --line:#233250;
+    --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --pro:#a78bfa;
+    --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:-apple-system,'Helvetica Neue',Arial,sans-serif; line-height:1.6;}
+  a{color:var(--accent); text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  header{position:sticky; top:0; background:rgba(11,18,32,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); z-index:10;}
+  header .wrap{display:flex; align-items:center; justify-content:space-between; height:58px;}
+  header .brand{font-weight:700; font-size:17px;}
+  header nav{display:flex; gap:18px; font-size:14px;}
+  nav a{color:var(--muted);} nav a:hover{color:var(--text);}
+  .hero{padding:56px 0 24px;}
+  .hero img{width:100%; border-radius:20px; border:1px solid var(--line);}
+  .channel-note{margin:22px 0; padding:16px 20px; border:1px solid var(--warn); border-radius:12px; background:rgba(251,191,36,.07); font-size:15px;}
+  h2{font-size:30px; margin:56px 0 8px;}
+  h2 .num{color:var(--accent); font-size:18px; vertical-align:middle; margin-right:8px;}
+  .sub{color:var(--muted); margin-bottom:24px; max-width:760px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px;}
+  .card h3{font-size:17px; margin-bottom:8px;}
+  .card p{font-size:14px; color:var(--muted);}
+  .card .tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.5px; padding:2px 8px; border-radius:99px; margin-bottom:10px;}
+  .tag.core{background:rgba(56,189,248,.15); color:var(--accent);}
+  .tag.pro{background:rgba(167,139,250,.15); color:var(--pro);}
+  .tag.free{background:rgba(52,211,153,.15); color:var(--ok);}
+  .diagram{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:20px; overflow-x:auto;}
+  .diagram h3{font-size:16px; margin-bottom:12px; color:var(--text);}
+  .mermaid{display:flex; justify-content:center;}
+  table{width:100%; border-collapse:collapse; font-size:14px; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  th,td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--line);}
+  th{background:var(--panel2); font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px;}
+  td .yes{color:var(--ok); font-weight:700;} td .no{color:var(--bad); font-weight:700;}
+  /* review section */
+  #review{border:2px solid var(--warn); border-radius:18px; padding:28px; margin:64px 0; background:rgba(251,191,36,.04);}
+  #review h2{margin-top:0;}
+  .progress{font-size:14px; color:var(--muted); margin:8px 0 20px;}
+  .q{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px;}
+  .q.answered{border-color:rgba(52,211,153,.5);}
+  .q .head{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;}
+  .q .id{font-weight:700; color:var(--accent); font-size:14px;}
+  .sev{font-size:11px; font-weight:800; letter-spacing:.5px; padding:2px 8px; border-radius:99px;}
+  .sev.Critical{background:rgba(248,113,113,.18); color:var(--bad);}
+  .sev.High{background:rgba(251,191,36,.18); color:var(--warn);}
+  .sev.Medium{background:rgba(56,189,248,.15); color:var(--accent);}
+  .sev.Low{background:rgba(148,163,184,.15); color:var(--muted);}
+  .q .title{font-weight:600; margin:8px 0 4px;}
+  .q .detail{font-size:13px; color:var(--muted); margin-bottom:10px;}
+  .q label.opt{display:block; font-size:14px; padding:7px 10px; border:1px solid var(--line); border-radius:9px; margin-bottom:6px; cursor:pointer;}
+  .q label.opt:hover{border-color:var(--accent);}
+  .q label.opt input{margin-right:8px;}
+  .q .rec{color:var(--ok); font-size:12px;}
+  .q textarea{width:100%; margin-top:8px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:9px 11px; font-size:13px; min-height:44px; resize:vertical; font-family:inherit;}
+  .exportbar{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:18px;}
+  button{background:var(--accent); color:#04121f; border:0; border-radius:10px; padding:11px 18px; font-size:15px; font-weight:700; cursor:pointer;}
+  button.secondary{background:var(--panel2); color:var(--text); border:1px solid var(--line);}
+  #exportBox{width:100%; margin-top:14px; min-height:220px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:14px; font-family:ui-monospace,Menlo,monospace; font-size:13px; display:none;}
+  footer{margin:72px 0 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:20px;}
+  .screens{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+  .screen{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center;}
+  .screen img{width:100%; max-width:260px; border-radius:18px; border:1px solid var(--line);}
+  .screen h3{font-size:15px; margin-top:12px;}
+  .screen p{font-size:12px; color:var(--muted); margin-top:4px;}
+  .closed-summary{background:rgba(52,211,153,.05); border:1px solid rgba(52,211,153,.4); border-radius:14px; padding:16px 20px; margin-bottom:20px; font-size:13px;}
+  .closed-summary h3{font-size:14px; color:var(--ok); margin-bottom:8px;}
+  .closed-summary li{margin:0 0 4px 18px; color:var(--muted);}
+  .closed-summary b{color:var(--text);}
+  @media (max-width:640px){ header nav{display:none;} }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <span class="brand">💰 OwnWorth</span>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#screens">Screens</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+
+<section class="hero">
+  <img src="hero-networth.svg" alt="Net worth chart: solid look-back curve, today divider, dashed forecast curve, currency chips for HKD, USD, BTC, JPY">
+</section>
+
+<h2 id="features"><span class="num">01</span>Features</h2>
+<p class="sub">OwnWorth is an iOS net worth tracker for people who hold banks, time deposits, investments and crypto across currencies — and want to update a balance, not a ledger.</p>
+<div class="grid">
+  <div class="card"><span class="tag core">Core idea</span><h3>Your snapshot is the truth</h3><p>Record a balance per account, as of a date. That number is your balance — full stop. Transactions are optional reference notes that never move your balance, so reconciliation can never fight you.</p></div>
+  <div class="card"><span class="tag core">Multi-currency</span><h3>Manual rates with effective dates — every currency, even the ones without feeds</h3><p>Every currency, your Bitcoin, your private fund: manual rates with effective dates that build exact history as you record them. Live rate feeds come in a later release — and your manual quotes keep outranking them.</p></div>
+  <div class="card"><span class="tag core">Import</span><h3>Apple Intelligence reads your statements</h3><p>Paste a statement, or share a PDF, CSV, text or JSON into the app. On-device Apple Intelligence proposes records; you review and confirm every one. No Apple Intelligence? The flow degrades to assisted manual entry, never an error.</p></div>
+  <div class="card"><span class="tag pro">Pro</span><h3>Forecast your net worth</h3><p>Monthly investment contributions, time deposit maturities with accrued interest, growth assumptions — projected forward on the same chart as your history, behind a clear “today” line.</p></div>
+  <div class="card"><span class="tag pro">Pro</span><h3>Google Drive sync, family sharing</h3><p>One JSON file in your own Google Drive. Share it with Drive’s own sharing; family members sign in with their own Google account. Disjoint edits auto-merge per account; same-account conflicts show a diff you resolve.</p></div>
+  <div class="card"><span class="tag pro">Pro</span><h3>Multiple workspaces</h3><p>Family books and company books on one phone, fully isolated: each workspace has its own accounts, base currency, and Google Drive file. Free keeps one workspace; Pro unlocks unlimited.</p></div>
+  <div class="card"><span class="tag free">Free forever</span><h3>Your data leaves freely</h3><p>Full JSON export and import at any time, on the free tier. No backend of ours, no lock-in, no analytics on your financial content.</p></div>
+</div>
+
+<h2 id="how"><span class="num">02</span>How it works</h2>
+<p class="sub">Three diagrams — the rules behind the product, in plain business terms.</p>
+
+<div class="diagram"><h3>The snapshot rule — why balances never drift</h3>
+<pre class="mermaid">
+flowchart LR
+  U[You] -- "record balance as of date" --> S[Balance snapshot]
+  S --> B["Account balance = latest snapshot"]
+  B --> N[Net worth rollup]
+  T[Reference transactions] -. "never move the balance" .-> B
+  T --> V[Reference list only]
+</pre></div>
+
+<div class="diagram"><h3>Rate resolution — every conversion, every date <span style="color:var(--muted);font-weight:400">(tiers 2–3 activate when live rate feeds arrive)</span></h3>
+<pre class="mermaid">
+flowchart TD
+  Q["Need rate for symbol on date D"] --> M{"Manual quote effective on or before D?"}
+  M -- Yes --> R1["Use manual quote"]
+  M -- No --> L{"Cached live rate fetched on or before D?"}
+  L -- Yes --> R2["Use cached live rate"]
+  L -- No --> E1{"Any earlier cached rate?"}
+  E1 -- Yes --> R3["Use it, flagged ESTIMATED"]
+  E1 -- No --> X["Rate missing: exclude account, show loud warning — never silently zero"]
+</pre></div>
+
+<div class="diagram"><h3>Sync and conflict resolution — merge per account</h3>
+<pre class="mermaid">
+flowchart TD
+  A[Sync starts] --> B["Compare local vs remote since last sync"]
+  B --> C{"Same account subtree edited on both sides?"}
+  C -- No --> D["Auto-merge: account subtrees + records by timestamp"]
+  C -- Yes --> E["Side-by-side diff screen"]
+  E --> F["User resolves per field and record"]
+  D --> G["Upload merged file to Google Drive"]
+  F --> G
+</pre></div>
+
+<h2 id="pricing"><span class="num">03</span>Free vs Pro</h2>
+<p class="sub">Freemium by subscription (StoreKit 2): a <strong>single Pro tier</strong> — monthly + yearly, 7-day trial on annual, App Store family sharing. <strong>Pro US$2.99/month · US$29.99/year</strong>, USD-anchored (the App Store shows local-currency equivalents). The free tier is fully usable solo and always keeps your data portable.</p>
+<table>
+  <tr><th>Capability</th><th>Free</th><th>Pro · US$2.99/mo · US$29.99/yr</th></tr>
+  <tr><td>Accounts, balance snapshots, reference transactions, holdings</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+  <tr><td>Scheduled plans, time deposits, manual rates with effective dates</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+  <tr><td>Net worth rollup + look-back charts (live rate feeds coming in a later release)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+  <tr><td>Paste / share-sheet / Apple Intelligence import</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+  <tr><td>JSON export and import</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+  <tr><td>Home-screen widget (small + medium)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+  <tr><td>Workspaces</td><td>1</td><td class="yes">✓ unlimited</td></tr>
+  <tr><td><strong>Forecast and projection charts</strong></td><td class="no">locked</td><td class="yes">✓</td></tr>
+  <tr><td><strong>Google Drive sync + family sharing</strong></td><td class="no">locked</td><td class="yes">✓</td></tr>
+</table>
+
+
+<h2 id="screens"><span class="num">04</span>Screen mockups</h2>
+<p class="sub">Six screens that carry the product's promises — the behaviour to judge, shown rather than described.</p>
+<div class="grid screens">
+  <div class="screen"><img src="screens/screen-1-dashboard.svg" alt="Dashboard mockup: net worth total, composition bar, rate-missing warning banner, account rows with balances, maturity countdown and stale flag"><h3>Dashboard</h3><p>Net worth rollup · rate-missing banner (never silently zeroed) · maturity countdown · stale snapshot flag</p></div>
+  <div class="screen"><img src="screens/screen-2-snapshot.svg" alt="Snapshot update mockup: as-of date, balance field, suggested balance from holdings with Use button, snapshot history bars, Save snapshot button"><h3>Balance snapshot</h3><p>The source of truth, recorded in seconds · holdings suggestion, user overridable · reference transactions never change it</p></div>
+  <div class="screen"><img src="screens/screen-3-chart.svg" alt="Chart mockup: solid look-back curve, today divider, dashed forecast, range chips with 12M selected, tooltip, composition strip"><h3>Charts</h3><p>Look-back solid + forecast dashed behind one “today” line · range chips, default 12 months · forecast assumptions disclosed</p></div>
+  <div class="screen"><img src="screens/screen-4-import-review.svg" alt="Import review mockup: pasted statement text, three proposed records with account and category pickers, confirm and discard buttons"><h3>Import review</h3><p>Apple Intelligence proposes on-device · every record retargetable · nothing saved until you confirm</p></div>
+  <div class="screen"><img src="screens/screen-5-sync-conflict.svg" alt="Sync conflict mockup: this device versus Kathy's Drive columns, per-field radio choices, auto-merged accounts list, merge and upload button"><h3>Sync conflict</h3><p>Same-account edits → side-by-side diff, pick per field · disjoint accounts auto-merged silently</p></div>
+  <div class="screen"><img src="screens/screen-6-rates.svg" alt="Rates mockup: live-rates section marked coming later, manual rates with effective dates and Manual chips, add manual rate button, rate resolution order explained"><h3>Rates &amp; prices</h3><p>Manual rates with effective dates · live section coming later · the 4-step resolution order shown to you</p></div>
+</div>
+
+<footer>
+  OwnWorth · iOS 26+ · <a href="public/index.html">privacy · terms · subscription · support</a> · made by MCKH
+</footer>
+
+</div><!-- /wrap -->
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "dark", themeVariables: {
+    darkMode: true, background: "#111c31", primaryColor: "#16233d",
+    primaryTextColor: "#e2e8f0", primaryBorderColor: "#38bdf8",
+    lineColor: "#64748b", fontSize: "14px"
+  }});
+</script>
+</body>
+</html>
