@@ -86,6 +86,7 @@
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
     <a href="#pricing">Pricing</a>
+    <a href="#live">Live</a>
     <a href="#screens">Screens</a>
   </nav>
 </div></header>
@@ -161,7 +162,18 @@ flowchart TD
 </table>
 
 
-<h2 id="screens"><span class="num">04</span>Screen mockups</h2>
+<h2 id="live"><span class="num">04</span>From the running app</h2>
+<p class="sub">Real screenshots of OwnWorth running on an iOS simulator — seeded with demo data (five accounts across HKD, USD, BTC, SGD, CNY; manual rates effective 1 Nov 2026). Nothing retouched: the exclusion banner and the totals are the app's own behaviour. Chart and import screens are still mockups below and get replaced here as each slice ships.</p>
+<div class="grid screens">
+  <div class="screen"><img src="screens-live/01-dashboard.png" alt="Dashboard screenshot: net worth US$38,201.72 in USD, note that the total covers only accounts whose currency has a rate set, red banner reading Amounts at unknown rate are excluded: BTC 0.42, five account rows — Fidelity Crypto 0.42 BTC, Grab Pay 260 SGD, HSBC Cheque 42,000 HKD, Manulife Brokerage 18,540 USD, Time Deposit CCB 100,000 CNY — each with its as-of date"><h3>Overview</h3><p>Net worth rolled up in your base currency · a currency without a rate is named and <em>excluded</em> — never shown as zero · every account shows the date its balance was struck</p></div>
+  <div class="screen"><img src="screens-live/05-snapshot.png" alt="Record balance sheet screenshot: HSBC Cheque preselected, As of 16 Nov 2026, amount field, footer noting the currency and that saving records a new snapshot while earlier ones stay in history"><h3>Record a balance</h3><p>The source of truth, recorded in seconds · account preselected, amount and as-of date are all it takes · every save adds history, nothing is overwritten</p></div>
+  <div class="screen"><img src="screens-live/02-rates.png" alt="Rates screen screenshot: explainer that each balance converts at the rate effective on its own as-of date and a rate stored the other way round is used as its inverse, then manual rates USD → CNY 7.1, USD → HKD 7.8 and USD → SGD 1.35, each effective 1 November 2026"><h3>Rates &amp; prices</h3><p>Manual rates with effective dates build your exact history · inverse built in — quote USD→CNY once and CNY balances read it too · live feeds come in a later release and manual quotes still win</p></div>
+  <div class="screen"><img src="screens-live/06-add-rate.png" alt="New rate sheet screenshot: from-currency USD, to-currency HKD, rate 7.8, effective date, and the note One USD buys this many HKD"><h3>Add a rate</h3><p>Any currency pair, any date · the rate you record today is the rate history keeps for every earlier day until a newer quote supersedes it</p></div>
+  <div class="screen"><img src="screens-live/04-add-account.png" alt="New account sheet screenshot: name field, type picker set to Bank, three-letter currency code field with HKD placeholder"><h3>Add an account</h3><p>Bank · time deposit · brokerage · crypto · e-wallet · currency is a property of the account, so mixed-currency portfolios just work</p></div>
+  <div class="screen"><img src="screens-live/03-settings.png" alt="Settings screenshot: Workspace section with the workspace name and base currency USD and a note that changing the base re-reads the rates you have stored, then Export and import section with Export workspace and Import workspace rows"><h3>Settings</h3><p>Base currency is yours to choose · your entire book exports to JSON any time — free forever, no account required</p></div>
+</div>
+
+<h2 id="screens"><span class="num">05</span>Screen mockups</h2>
 <p class="sub">Six screens that carry the product's promises — the behaviour to judge, shown rather than described.</p>
 <div class="grid screens">
   <div class="screen"><img src="screens/screen-1-dashboard.svg" alt="Dashboard mockup: net worth total, composition bar, rate-missing warning banner, account rows with balances, maturity countdown and stale flag"><h3>Dashboard</h3><p>Net worth rollup · rate-missing banner (never silently zeroed) · maturity countdown · stale snapshot flag</p></div>
