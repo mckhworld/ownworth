@@ -20,8 +20,6 @@
   p,li{font-size:14.5px;color:#cbd5e1;}
   ul{margin:0 0 12px 22px;}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;}
-  .draft{border-color:var(--warn);}
-  .draft::before{content:"USD prices shown; the App Store charges in your local currency at the displayed equivalent";display:block;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;}
   table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;}
   th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
   th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
@@ -42,12 +40,12 @@
 </header>
 
 <h1>App Store information</h1>
-<p class="lede">Privacy policy, terms of use, subscription disclosure, data deletion, and support for OwnWorth on iOS. This page provides the URLs required by App Store Connect and the App Store Review Guidelines. Support contact: <span class="ph">[[SUPPORT_EMAIL]]</span> — published here shortly.</p>
+<p class="lede">Privacy policy, terms of use, price and data deletion, and support for OwnWorth on iOS. This page provides the URLs required by App Store Connect and the App Store Review Guidelines. Support contact: <span class="ph">ownworthsupport@googlegroups.com</span> — published here shortly.</p>
 
 <h2>1. About the app</h2>
 <div class="panel">
-  <p><strong>OwnWorth</strong> is a personal net-worth tracker for iPhone. It records balance snapshots per account — bank, time deposit, brokerage, crypto, e-wallet — rolls them up in your chosen base currency across any number of currencies, and projects future net worth from scheduled plans and deposit maturities. It is <em>not</em> a bank, does not connect to financial institutions, and does not give financial advice.</p>
-  <p>Languages at launch: English, Traditional Chinese (Hong Kong and Taiwan wordings), Simplified Chinese. The app follows your iOS system language and can be changed in Settings.</p>
+  <p><strong>OwnWorth</strong> is a personal net-worth tracker for iPhone. It records balance snapshots per account — bank, time deposit, brokerage, crypto, e-wallet, insurance, loan — rolls them up in your chosen base currency across any number of currencies, and projects future net worth from your recurring plans, deposit maturities, insurance premiums, and the scheduled repayments on loan accounts. It is <em>not</em> a bank, does not connect to financial institutions, and does not give financial advice.</p>
+  <p>Languages: English only.</p>
   <p style="margin-bottom:8px"><strong>Screenshots</strong> (current build, demo data):</p>
   <div style="display:flex;gap:12px;flex-wrap:wrap">
     <img src="../screens-live/01-dashboard.png" alt="OwnWorth dashboard: net worth total in the chosen base currency, a banner naming the one account excluded because its currency rate is missing, and the net worth trend curve with selectable date ranges" style="width:220px;border-radius:14px;border:1px solid var(--line,#333)">
@@ -56,37 +54,40 @@
   </div>
 </div>
 
-<h2>2. Subscription disclosure <span style="font-size:12px;color:var(--warn)">(App Store Review 3.1(b))</span></h2>
-<div class="panel draft">
-  <table>
-    <tr><th>Tier</th><th>Includes</th><th>Price (USD-anchored)</th></tr>
-    <tr><td><strong>Free</strong></td><td>1 workspace · all accounts, snapshots, holdings, manual rates, charts, import, JSON export/import, widget, Face ID lock</td><td>US$0</td></tr>
-    <tr><td><strong>Pro</strong></td><td>Free + forecast charts, Google Drive sync &amp; sharing, <strong>unlimited workspaces</strong> (single paid tier)</td><td>US$2.99 / month · US$29.99 / year — the App Store displays the local-currency equivalent at purchase</td></tr>
-  </table>
-  <ul>
-    <li>Payment is charged to your Apple Account at confirmation of purchase.</li>
-    <li><strong>7-day free trial</strong> on annual purchases; the subscription auto-renews unless cancelled at least 24 hours before the end of the trial or current period.</li>
-    <li>Account is charged for renewal within 24 hours prior to the end of the current period at the selected plan's price.</li>
-    <li>Subscriptions can be managed and cancelled by the user in iPhone Settings → Apple Account → Subscriptions.</li>
-    <li>App Store family sharing is enabled on the paid tier.</li>
-    <li>Lapsing subscriptions never delete data: locked features become read-only or hidden, and JSON export remains free forever.</li>
-  </ul>
+<h2>2. Price and in-app purchases <span style="font-size:12px;color:var(--warn)">(App Store Review 3.1(b))</span></h2>
+<div class="panel">
+  <p><strong>OwnWorth is free to use. Pro is one optional subscription, sold in two rhythms:</strong> <strong>Pro Monthly US$2.99</strong> and <strong>Pro Yearly US$29.99</strong> — both <em>auto-renewing</em>, USD-anchored (the App Store charges the local-currency equivalent of your storefront). The yearly plan carries a <strong>7-day free trial</strong>, and <strong>Apple Family Sharing is on</strong> for both, so one purchase covers your Family Sharing group.</p>
+  <p><strong>What Pro unlocks:</strong> the net-worth <em>forecast</em> — the projected line beyond today, on the trend chart and on an account's own chart — and <em>Google Drive sync</em> (section 3). <strong>Everything else is free:</strong> accounts and their balance snapshots, maturity and premium schedules, manual exchange rates with effective dates, the trend and composition charts, the Face ID app lock, and JSON export and import. <strong>Data portability is never behind a paywall:</strong> the paid plan does not gate your JSON out of the app.</p>
+  <p><span style="color:var(--warn);font-weight:700">Not on sale yet.</span> Both products are built into the app and into its test storefront, and <strong>no product is live on the App Store as of this writing</strong>: purchases become possible with the App Store release. Until then a normal build shows the two Pro features locked with <em>Restore purchase</em> offered, and Pro itself is exercised only in the developer's own test-mode builds, which carry a persistent <strong>TEST MODE</strong> marker on every screen.</p>
+  <p>Subscriptions are billed to your Apple Account, renew automatically until cancelled, and are managed or cancelled in your Apple Account's subscription settings; cancelling keeps Pro to the end of the paid period. A lapsed subscription locks the Pro features and deletes nothing — your accounts, balances, schedules and rates stay on the device and export still gives you the whole book. One honesty note: the recurring-plans list is itself a Pro screen, so a lapsed device cannot open it to edit a plan until the entitlement returns; the plans themselves are kept and still exported.</p>
 </div>
 
 <h2>3. Privacy policy <span style="font-size:12px;color:var(--warn)">(Review 5.1.1)</span></h2>
 <div class="panel">
   <h3>What we collect</h3>
-  <p><strong>We collect no personal data.</strong> In App Privacy label terms: <strong>Data Not Collected</strong>. There is no developer backend, no account system, no analytics, no advertising, and no third-party trackers in the app.</p>
+  <p><strong>We collect no personal data.</strong> In App Privacy label terms: <strong>Data Not Collected</strong>. There is no developer backend, no account of ours to create, no analytics, no advertising, and no third-party trackers in the app. The only sign-in anywhere in the app is <strong>Google's</strong>, and it exists for one optional feature (the sync below); the developer never sees it.</p>
   <ul>
-    <li>All financial records live on your device (and in your own Google Drive file if you enable sync — a file in <em>your</em> Drive that we cannot access).</li>
-    <li>Purchases are processed by Apple through StoreKit; we receive only the entitlement status Apple provides, not your identity or payment details.</li>
-    <li>Statement text you paste or share is processed entirely on-device by Apple's Foundation Models; nothing is uploaded by us.</li>
-    <li>The app makes no network requests containing your financial content.</li>
+    <li>All financial records live on your device, in one versioned JSON file that the app keeps for you.</li>
+    <li>Every path your data leaves the device on is one you start and can stop: exporting writes that JSON file for you to keep, importing reads a file you choose to open, and <strong>Google Drive sync writes to your own Drive and stays off until you sign in and turn it on</strong>.</li>
+    <li>Aside from the sync you turn on, no request the app makes carries your financial content: apart from it, the app only asks Google to sign you in and makes the anonymous currency-code lookup in the next bullet.</li>
+    <li>One optional lookup leaves the device on its own: to keep exchange rates current, the app asks the public reference-rate service <strong>frankfurter.dev</strong> for the currency codes your books use — codes only, no name, no identifiers, no amounts, no dates — and frankfurter.dev collects no data ("Data Not Collected"). No request the app makes carries anything beyond those codes, and your totals are computed from the rates already stored on the device whether that lookup answers or not.</li>
+  </ul>
+  <h3>Google Drive sync — optional, and Pro</h3>
+  <p><strong>Your sync data lives in your own Google Drive, not with us.</strong> Turning sync on creates one folder named <strong>OwnWorth</strong> in your own My Drive, holding one file — <strong><code>ownworth-workspace.json</code></strong> — which is the same JSON document the app keeps on your device and the same document export writes. There is <strong>no developer backend: no server of ours is in this path at all</strong>, so we never see, hold, receive or can read a copy of it.</p>
+  <ul>
+    <li><strong>What the app can see in your Drive:</strong> the <code>drive.file</code> authorization scope only — the app can see <em>the files it created here and the files you open in it</em>. It cannot list, read or search the rest of your Drive, and no other file is ever in its view.</li>
+    <li><strong>What the file carries:</strong> your whole workspace — accounts and their balances, schedules, recurring plans, exchange rates and notes — because it is the same document as the on-device book.</li>
+    <li><strong>Google's terms apply to that storage.</strong> Your copy sits in your Google Account under <strong>Google's Drive terms of service and Google's privacy policy</strong>, including what Google logs, retains and does with it and with the requests the app makes on your behalf. Those terms are Google's, not ours.</li>
+    <li><strong>Sign-in:</strong> Google's own OAuth 2.0 authorization-code flow with <strong>PKCE</strong>, handed to the system authentication session (your device's browser, never a web view of ours). This is a <em>public</em> installed-app client, so there is <strong>no app secret</strong> anywhere in the app to leak — the flow's protection is PKCE plus the registered redirect scheme.</li>
+    <li><strong>Tokens:</strong> the access token, the refresh token, the scopes Google granted and the Google account address the app shows you in Settings are stored in <strong>this device's Keychain</strong> under iOS data protection, marked device-only so they are never backed up or synced off the device — and never sent to us.</li>
+    <li><strong>Encryption:</strong> the copy travels over HTTPS and rests in your Drive under your Google Account's own protections. The app adds no encryption layer of its own over that file, so anyone you grant Drive access to can read it.</li>
+    <li><strong>Sharing is yours to control, in Drive:</strong> the file is an ordinary Drive file, so if you share it with other people <em>they</em> can read your whole book — accounts, balances, plans, rates and notes. The app adds no sharing of its own and takes none away: you share and unshare in Google Drive, and an unshare there is the end of it.</li>
+    <li><strong>Turning it off:</strong> signing out asks Google to revoke the token and wipes the tokens from this device. <strong>The Drive file is left in place</strong> for you to keep or delete yourself.</li>
   </ul>
   <h3>Data deletion</h3>
-  <p>The app requires no account, so there is no server-side record to delete. You can delete everything at any time: delete a workspace in Settings, delete your Google Drive file directly, or uninstall the app — all local data is removed with it. JSON export lets you keep a copy first.</p>
+  <p>The app requires no account of ours, so there is no record of yours on a server to delete. Everything it holds on the device is a single file: uninstall the app and that file goes with it. JSON export lets you keep a copy first, and any copy you have exported is yours to delete yourself. If you turned sync on, the Drive copy is <strong>yours, in your own Drive</strong>: delete <code>OwnWorth/ownworth-workspace.json</code> there, and signing out leaves nothing behind on the device — there is no account of ours to close and no copy of yours anywhere else.</p>
   <h3>Contact (data protection)</h3>
-  <p><span class="ph">[[SUPPORT_EMAIL]]</span> · Operator: <strong>MCKH</strong> (developer display name; the seller name on the App Store is the legal name of the Apple Developer account)</p>
+  <p><span class="ph">ownworthsupport@googlegroups.com</span> · Operator: <strong>MCKH</strong> (developer display name; the seller name on the App Store is the legal name of the Apple Developer account)</p>
 </div>
 
 <h2>4. Terms of use <span style="font-size:12px;color:var(--warn)">(Review 3.2.2)</span></h2>
@@ -94,9 +95,9 @@
   <ul>
     <li><strong>Licence.</strong> A personal, non-transferable licence to use the app on Apple platforms under <strong>Apple's Standard EULA</strong> (custom terms declined — simplest compliant choice for a solo developer).</li>
     <li><strong>No financial advice.</strong> All figures are computations of data <em>you</em> enter. Rates you enter manually are your responsibility. The app does not provide investment, tax, or accounting advice.</li>
-    <li><strong>No warranty of accuracy.</strong> Net worth and forecasts are derived from your snapshots, plans, and rates; they are informational only.</li>
-    <li><strong>Third-party services.</strong> Google Drive sync is subject to Google's terms; availability is not guaranteed.</li>
-    <li>Support: <span class="ph">[[SUPPORT_EMAIL]]</span></li>
+    <li><strong>No warranty of accuracy.</strong> Net worth and forecasts are derived from your snapshots, schedules, loan terms, and rates; they are informational only.</li>
+    <li><strong>Third-party services.</strong> The app connects to nothing that holds your money: no bank feeds, no broker or account aggregation, no analytics, no advertising. Two services exist, and neither is ours: the anonymous currency-code rate check described in section 3, and — only on a Pro device whose owner turns it on — <strong>your own Google Drive</strong>, under Google's terms (section 3).</li>
+    <li>Support: <span class="ph">ownworthsupport@googlegroups.com</span></li>
   </ul>
 </div>
 
@@ -110,16 +111,16 @@
 <div class="panel compliance">
   <table>
     <tr><td>Age rating</td><td>4+ — no UGC, no horror/fear, no realistic war, no gambling, no profanity, no unrestricted web access.</td></tr>
-    <tr><td>App Privacy</td><td>Data Not Collected (see section 3).</td></tr>
-    <tr><td>Account deletion (5.1.1(v))</td><td>No app account exists; full local + Drive data deletion documented in section 3.</td></tr>
+    <tr><td>App Privacy</td><td>Data Not Collected (see section 3): nothing is sent to the developer, who runs no server. Optional Google Drive sync stores a copy in <em>your own</em> Google account, under Google's terms, and Google sign-in is used for it.</td></tr>
+    <tr><td>Account deletion (5.1.1(v))</td><td>No app account of ours exists, so there is no account to delete. Local data deletion is documented in section 3; a sync user's Drive copy is deleted by them, in their own Drive, and signing out revokes the token and wipes the device's copy of it.</td></tr>
     <tr><td>Export compliance</td><td>Uses only standard OS/HTTPS encryption — qualifies for exempt self-classification; no proprietary crypto.</td></tr>
     <tr><td>Advertising / tracking</td><td>None. No ATT prompt needed (no tracking).</td></tr>
-    <tr><td>Subscription disclosure in app</td><td>The paywall shows tier names, durations, prices, trial terms, and links to this privacy policy and terms.</td></tr>
+    <tr><td>In-app purchases</td><td>Two auto-renewing subscriptions in one group — Pro Monthly (US$2.99) and Pro Yearly (US$29.99), the yearly with a 7-day free trial, Family Sharing on — plus Restore purchase and "manage subscriptions". <strong style="color:var(--warn)">The products are not live yet:</strong> they go on sale with the App Store release (section 2).</td></tr>
   </table>
 </div>
 
 <footer>
-  OwnWorth · operated by <strong>MCKH</strong> · <span class="ph">[[SUPPORT_EMAIL]]</span>
+  OwnWorth · operated by <strong>MCKH</strong> · <span class="ph">ownworthsupport@googlegroups.com</span>
 </footer>
 
 </div>

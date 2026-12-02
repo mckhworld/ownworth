@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OwnWorth — Net worth, projected.</title>
-<meta name="description" content="iOS net worth tracker: balance snapshots as source of truth, multi-currency with manual effective-dated rates, Apple Intelligence import, forecast charts, Google Drive sync.">
+<title>OwnWorth — Net worth, as you recorded it.</title>
+<meta name="description" content="iOS net worth tracker, local-first with no backend: balance snapshots as the source of truth, manual effective-dated rates applied per snapshot date, company grouping, maturity and premium schedules, Face ID lock, JSON export and import.">
 <style>
   :root{
     --bg:#0b1220; --panel:#111c31; --panel2:#16233d; --line:#233250;
@@ -34,47 +34,25 @@
   .tag.core{background:rgba(56,189,248,.15); color:var(--accent);}
   .tag.pro{background:rgba(167,139,250,.15); color:var(--pro);}
   .tag.free{background:rgba(52,211,153,.15); color:var(--ok);}
+  .compliance{background:rgba(52,211,153,.05); border:1px solid rgba(52,211,153,.4); border-radius:14px; padding:18px 22px; margin:24px 0 0;}
+  .compliance h3{font-size:16px; color:var(--ok); margin-bottom:8px;}
+  .compliance p{font-size:14px;}
+  .compliance .quote{color:var(--text); font-style:italic; margin-bottom:8px;}
+  .notbuilt{background:var(--panel); border:1px dashed var(--line); border-radius:14px; padding:16px 20px; margin-top:16px; font-size:14px; color:var(--muted);}
+  .notbuilt b{color:var(--text);}
   .diagram{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:20px; overflow-x:auto;}
   .diagram h3{font-size:16px; margin-bottom:12px; color:var(--text);}
   .mermaid{display:flex; justify-content:center;}
   table{width:100%; border-collapse:collapse; font-size:14px; background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
   th,td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--line);}
   th{background:var(--panel2); font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px;}
-  td .yes{color:var(--ok); font-weight:700;} td .no{color:var(--bad); font-weight:700;}
-  /* review section */
-  #review{border:2px solid var(--warn); border-radius:18px; padding:28px; margin:64px 0; background:rgba(251,191,36,.04);}
-  #review h2{margin-top:0;}
-  .progress{font-size:14px; color:var(--muted); margin:8px 0 20px;}
-  .q{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px;}
-  .q.answered{border-color:rgba(52,211,153,.5);}
-  .q .head{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;}
-  .q .id{font-weight:700; color:var(--accent); font-size:14px;}
-  .sev{font-size:11px; font-weight:800; letter-spacing:.5px; padding:2px 8px; border-radius:99px;}
-  .sev.Critical{background:rgba(248,113,113,.18); color:var(--bad);}
-  .sev.High{background:rgba(251,191,36,.18); color:var(--warn);}
-  .sev.Medium{background:rgba(56,189,248,.15); color:var(--accent);}
-  .sev.Low{background:rgba(148,163,184,.15); color:var(--muted);}
-  .q .title{font-weight:600; margin:8px 0 4px;}
-  .q .detail{font-size:13px; color:var(--muted); margin-bottom:10px;}
-  .q label.opt{display:block; font-size:14px; padding:7px 10px; border:1px solid var(--line); border-radius:9px; margin-bottom:6px; cursor:pointer;}
-  .q label.opt:hover{border-color:var(--accent);}
-  .q label.opt input{margin-right:8px;}
-  .q .rec{color:var(--ok); font-size:12px;}
-  .q textarea{width:100%; margin-top:8px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:9px 11px; font-size:13px; min-height:44px; resize:vertical; font-family:inherit;}
-  .exportbar{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:18px;}
-  button{background:var(--accent); color:#04121f; border:0; border-radius:10px; padding:11px 18px; font-size:15px; font-weight:700; cursor:pointer;}
-  button.secondary{background:var(--panel2); color:var(--text); border:1px solid var(--line);}
-  #exportBox{width:100%; margin-top:14px; min-height:220px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:14px; font-family:ui-monospace,Menlo,monospace; font-size:13px; display:none;}
+  td .yes{color:var(--ok); font-weight:700;} td .no{color:var(--bad); font-weight:700;} td .pro{color:var(--pro); font-weight:700;}
   footer{margin:72px 0 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:20px;}
   .screens{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
   .screen{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center;}
   .screen img{width:100%; max-width:260px; border-radius:18px; border:1px solid var(--line);}
   .screen h3{font-size:15px; margin-top:12px;}
   .screen p{font-size:12px; color:var(--muted); margin-top:4px;}
-  .closed-summary{background:rgba(52,211,153,.05); border:1px solid rgba(52,211,153,.4); border-radius:14px; padding:16px 20px; margin-bottom:20px; font-size:13px;}
-  .closed-summary h3{font-size:14px; color:var(--ok); margin-bottom:8px;}
-  .closed-summary li{margin:0 0 4px 18px; color:var(--muted);}
-  .closed-summary b{color:var(--text);}
   @media (max-width:640px){ header nav{display:none;} }
 </style>
 </head>
@@ -94,19 +72,32 @@
 <div class="wrap">
 
 <section class="hero">
-  <img src="hero-networth.svg" alt="Net worth chart: solid look-back curve, today divider, dashed forecast curve, currency chips for HKD, USD, BTC, JPY">
+  <img src="hero-networth.svg" alt="Illustration of a net worth chart: a solid look-back curve, a today divider, a dashed curve beyond it, and currency chips for HKD, USD, BTC and JPY">
 </section>
 
+
 <h2 id="features"><span class="num">01</span>Features</h2>
-<p class="sub">OwnWorth is an iOS net worth tracker for people who hold banks, time deposits, investments and crypto across currencies — and want to update a balance, not a ledger.</p>
+<p class="sub">OwnWorth is an iOS net worth tracker for people who hold banks, time deposits, insurance policies, investments and crypto across currencies — and want to update a balance, not a ledger. It is local-first: no account of ours, no backend, no analytics on your financial content.</p>
 <div class="grid">
-  <div class="card"><span class="tag core">Core idea</span><h3>Your snapshot is the truth</h3><p>Record a balance per account, as of a date. That number is your balance — full stop. Transactions are optional reference notes that never move your balance, so reconciliation can never fight you.</p></div>
-  <div class="card"><span class="tag core">Multi-currency</span><h3>Manual rates with effective dates — every currency, even the ones without feeds</h3><p>Every currency, your Bitcoin, your private fund: manual rates with effective dates that build exact history as you record them. Live rate feeds come in a later release — and your manual quotes keep outranking them.</p></div>
-  <div class="card"><span class="tag core">Import</span><h3>Apple Intelligence reads your statements</h3><p>Paste a statement, or share a PDF, CSV, text or JSON into the app. On-device Apple Intelligence proposes records; you review and confirm every one. No Apple Intelligence? The flow degrades to assisted manual entry, never an error.</p></div>
-  <div class="card"><span class="tag pro">Pro</span><h3>Forecast your net worth</h3><p>Monthly investment contributions, time deposit maturities with accrued interest, growth assumptions — projected forward on the same chart as your history, behind a clear “today” line.</p></div>
-  <div class="card"><span class="tag pro">Pro</span><h3>Google Drive sync, family sharing</h3><p>One JSON file in your own Google Drive. Share it with Drive’s own sharing; family members sign in with their own Google account. Disjoint edits auto-merge per account; same-account conflicts show a diff you resolve.</p></div>
-  <div class="card"><span class="tag pro">Pro</span><h3>Multiple workspaces</h3><p>Family books and company books on one phone, fully isolated: each workspace has its own accounts, base currency, and Google Drive file. Free keeps one workspace; Pro unlocks unlimited.</p></div>
-  <div class="card"><span class="tag free">Free forever</span><h3>Your data leaves freely</h3><p>Full JSON export and import at any time, on the free tier. No backend of ours, no lock-in, no analytics on your financial content.</p></div>
+  <div class="card"><span class="tag core">Core idea</span><h3>Your snapshot is the truth</h3><p>Record a balance per account, as of a date. That number is your balance — full stop. Nothing is computed at you: no ledger to reconcile, no import that quietly edits a total, and every earlier snapshot stays in history.</p></div>
+  <div class="card"><span class="tag core">Multi-currency</span><h3>Each balance converts at the rate in effect on its own date</h3><p>You record rates with effective dates; a 2024 balance converts at the 2024 quote and today's at today's. A quote stored the other way round is used as its inverse. A currency with no usable rate is named and excluded from the total — never shown as zero.</p></div>
+  <div class="card"><span class="tag core">Getting around</span><h3>Accounts grouped by company, tap to collapse</h3><p>Every account can carry the company that holds it, so the list reads as HSBC, then Hang Seng, then your broker — each section collapses with a tap. Accounts you never labelled sit together in one clearly-named unlabelled section.</p></div>
+  <div class="card"><span class="tag core">Schedules</span><h3>Maturities and premiums, in the same place as the balances</h3><p>Attach a maturity or a premium to an account and it shows up on its row, soonest first, with the date and the payout. Give it a rate and a term instead of an amount and the row says the payout is <em>projected</em> — your own number always outranks the guess. A schedule is never money: adding or removing one changes no balance, no total, no chart.</p></div>
+  <div class="card"><span class="tag core">Recurring</span><h3>What you expect to happen, on a loop</h3><p>Set a plan that repeats — daily, weekly, monthly, quarterly or yearly — and it shows up as an upcoming event without ever touching the books. A plan set on a day a shorter month doesn't have (the 31st) lands on that month's last day, and you can set one to the last day of the month outright. Like every schedule, a plan is never money: creating or deleting one changes no balance, no total, no chart.</p></div>
+  <div class="card"><span class="tag core">Insurance</span><h3>An insurance policy is just another account</h3><p>Surrender or cash value goes in as a balance snapshot like any other account; the premiums are scheduled events against it. No special-casing, so the policy rolls up with your banks and brokers and nothing about it is hidden in a separate screen.</p></div>
+  <div class="card"><span class="tag core">Loans</span><h3>A loan is just another account — with the repayments shown before they happen</h3><p>Add an account of type Loan, and its recorded balance is what you still owe — it reads negative, the way an overdrawn account does. Give it repayment terms — how many payments it takes, what it costs in percent a year, and how often it is repaid, counted in days, months or years — and the app derives an amortizing schedule: equal payments, each split into interest and principal, the last one landing the debt on exactly zero. The account's own screen shows the next payment still to come, its amount and how many are left, in a row labelled <em>projected</em>; a loan with no terms set says so plainly. Terms are an expectation, never bookkeeping: setting, changing or clearing them writes no balance and moves no total, and your recorded balance stays the truth. Where the forecast carries the loan forward, a repayment is a <em>transfer between accounts you already keep</em>: the account that pays loses the principal plus interest and the debt loses the principal, so those two legs cancel and the only thing that moves the projection is the <em>interest</em>, which steps it down.</p></div>
+  <div class="card"><span class="tag core">Notes</span><h3>A note where the number is</h3><p>One optional note on an account, and one on each recorded balance — “joint with spouse”, “bonus paid in”, “policy 88-221”. Notes are decoration: they never enter a total, and a blank note is treated as no note at all.</p></div>
+  <div class="card"><span class="tag core">The big book</span><h3>Search, filter and sort — without moving the money</h3><p>Search by account or company name, filter by company, filter by type, and order the list by company, by amount or by type. Sorting flattens the company sections on purpose and the control says so. It is a lens: your headline total above stays the whole book, whatever the list below currently shows.</p></div>
+  <div class="card"><span class="tag core">Privacy</span><h3>Face ID lock, on your phone, on your terms</h3><p>Turn on Require Face ID and the app opens behind your biometrics. Hand your phone to someone and the balances do not come with it. Nothing about the lock touches your data or your totals.</p></div>
+  <div class="card"><span class="tag core">Charts</span><h3>Composition you can hold and dig into</h3><p>A stacked composition chart under the trend chart, on the same dates and the same axis. Press and hold to drag a rule across the days and read that day's total; release on a band to open every group that day is made of. The bands add up to the total on the date you are holding, including a negative group drawn as negative.</p></div>
+  <div class="card"><span class="tag core">Forecast</span><h3>Where the book is heading, if nothing changes</h3><p>Carry today's recorded total forward through the plans, maturities, premiums and the loan repayments you already set up, converted at the rates in force — drawn as a dashed line beyond a today divider, so the part you can verify stays visibly apart from the part you cannot. Pick a 3, 6, 12 or 24-month horizon. No growth is assumed and no new rate is invented: these are estimates from your own numbers, not advice, and the projection never moves your headline total.</p></div>
+  <div class="card"><span class="tag free">Free forever</span><h3>Your data leaves freely</h3><p>Full JSON export and import at any time, at no cost: every account, every balance, every rate. An older file is migrated forward when we can, and refused by name when we cannot — never silently loaded and never silently overwritten. Importing replaces what is on the device only after you confirm.</p></div>
+</div>
+
+<div class="compliance">
+  <h3>Your figures, your honesty check</h3>
+  <p class="quote">“Estimates for reference only, calculated from the balances and rates you record. Verify before relying on them. To the maximum extent permitted by law, the developer accepts no liability for any loss arising from these figures.”</p>
+  <p>The same notice stands on the dashboard above the net worth total, at rest and while you scroll. OwnWorth does not fetch your balances from your bank and does not value your holdings for you: every figure on screen is the arithmetic of numbers you typed and of rates in force on each balance's own date — the rates you dated yourself, plus the reference rates the app fetches when it can — so a wrong balance stays wrong until you change it, and a rate is superseded only by a newer one you recorded or the app fetched.</p>
 </div>
 
 <h2 id="how"><span class="num">02</span>How it works</h2>
@@ -117,75 +108,75 @@
 flowchart LR
   U[You] -- "record balance as of date" --> S[Balance snapshot]
   S --> B["Account balance = latest snapshot"]
-  B --> N[Net worth rollup]
-  T[Reference transactions] -. "never move the balance" .-> B
-  T --> V[Reference list only]
+  B --> N[Net worth rollup in your base currency]
+  K[Notes, company names, scheduled events] -. "never move the balance" .-> B
 </pre></div>
 
-<div class="diagram"><h3>Rate resolution — every conversion, every date <span style="color:var(--muted);font-weight:400">(tiers 2–3 activate when live rate feeds arrive)</span></h3>
+<div class="diagram"><h3>Rate resolution — every conversion, on the snapshot's own date</h3>
 <pre class="mermaid">
 flowchart TD
-  Q["Need rate for symbol on date D"] --> M{"Manual quote effective on or before D?"}
-  M -- Yes --> R1["Use manual quote"]
-  M -- No --> L{"Cached live rate fetched on or before D?"}
-  L -- Yes --> R2["Use cached live rate"]
-  L -- No --> E1{"Any earlier cached rate?"}
-  E1 -- Yes --> R3["Use it, flagged ESTIMATED"]
-  E1 -- No --> X["Rate missing: exclude account, show loud warning — never silently zero"]
+  Q["Need a rate for one currency pair on a snapshot's date"] --> M{"Your own quote effective on or before that date?"}
+  M -- Yes --> R1["Use it — latest effective date wins"]
+  M -- No --> I{"Quote stored the other way round, effective on or before it?"}
+  I -- Yes --> R2["Use its inverse"]
+  I -- No --> X["No usable rate: that balance is named and excluded from the total — never shown as zero"]
 </pre></div>
 
-<div class="diagram"><h3>Sync and conflict resolution — merge per account</h3>
+<div class="diagram"><h3>Where your data lives — one file on the device, out when you say so, and to your own Drive if you switch sync on</h3>
 <pre class="mermaid">
-flowchart TD
-  A[Sync starts] --> B["Compare local vs remote since last sync"]
-  B --> C{"Same account subtree edited on both sides?"}
-  C -- No --> D["Auto-merge: account subtrees + records by timestamp"]
-  C -- Yes --> E["Side-by-side diff screen"]
-  E --> F["User resolves per field and record"]
-  D --> G["Upload merged file to Google Drive"]
-  F --> G
+flowchart LR
+  A[Everything you record] --> F["One versioned JSON document, on this device"]
+  F --> E["Export: the whole book as JSON, free"]
+  E --> M{"Imported file's schema version known?"}
+  M -- Yes --> R["Migrated forward, then shown to you"]
+  M -- No --> X["Refused by name — nothing on the device is touched"]
+  F --> S{"Sync switched on?"}
+  S -- Yes --> D["Pro, opt-in: one file in YOUR OWN Drive — OwnWorth/ownworth-workspace.json — never our server"]
+  S -- No --> N["Nothing leaves: the app has no backend to send it to"]
 </pre></div>
 
-<h2 id="pricing"><span class="num">03</span>Free vs Pro</h2>
-<p class="sub">Freemium by subscription (StoreKit 2): a <strong>single Pro tier</strong> — monthly + yearly, 7-day trial on annual, App Store family sharing. <strong>Pro US$2.99/month · US$29.99/year</strong>, USD-anchored (the App Store shows local-currency equivalents). The free tier is fully usable solo and always keeps your data portable.</p>
+<h2 id="pricing"><span class="num">03</span>What it costs</h2>
+<p class="sub">One optional subscription, <strong>Pro</strong>: <strong>US$2.99 a month</strong> or <strong>US$29.99 a year</strong> — auto-renewing, USD-anchored (the App Store charges your local-currency equivalent), with a <strong>7-day free trial on the yearly</strong> and <strong>Apple Family Sharing on</strong>. Pro unlocks the <strong>forecast</strong> and <strong>Google Drive sync</strong>; everything else in the table is free, and your data portability is free, always. <strong>Nothing is on sale yet:</strong> both products are built into the app and into its test storefront, and they go live with the App Store release — until then a normal build shows the Pro features locked with <em>Restore</em> only, and Pro itself is exercised in the developer's test-mode builds, which carry a TEST MODE marker.</p>
 <table>
-  <tr><th>Capability</th><th>Free</th><th>Pro · US$2.99/mo · US$29.99/yr</th></tr>
-  <tr><td>Accounts, balance snapshots, reference transactions, holdings</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-  <tr><td>Scheduled plans, time deposits, manual rates with effective dates</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-  <tr><td>Net worth rollup + look-back charts (live rate feeds coming in a later release)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-  <tr><td>Paste / share-sheet / Apple Intelligence import</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-  <tr><td>JSON export and import</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-  <tr><td>Home-screen widget (small + medium)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-  <tr><td>Workspaces</td><td>1</td><td class="yes">✓ unlimited</td></tr>
-  <tr><td><strong>Forecast and projection charts</strong></td><td class="no">locked</td><td class="yes">✓</td></tr>
-  <tr><td><strong>Google Drive sync + family sharing</strong></td><td class="no">locked</td><td class="yes">✓</td></tr>
+  <tr><th>Capability</th><th>In the app today</th><th>Price</th></tr>
+  <tr><td>Accounts (bank, time deposit, brokerage, crypto wallet, e-wallet, insurance, loan), company grouping, notes</td><td class="yes">✓</td><td class="yes">Free</td></tr>
+  <tr><td>Balance snapshots as the source of truth, with a note per balance</td><td class="yes">✓</td><td class="yes">Free</td></tr>
+  <tr><td>Maturity and premium schedules, with projected payouts labelled as projections</td><td class="yes">✓</td><td class="yes">Free</td></tr>
+  <tr><td>Manual rates with effective dates, per-snapshot conversion, inverse quotes</td><td class="yes">✓</td><td class="yes">Free</td></tr>
+  <tr><td>Net worth rollup, look-back trend chart, stacked composition chart with scrub and band drill-down</td><td class="yes">✓</td><td class="yes">Free</td></tr>
+  <tr><td>Search, filter and sort over the account list</td><td class="yes">✓</td><td class="yes">Free</td></tr>
+  <tr><td>Face ID app lock</td><td class="yes">✓</td><td class="yes">Free</td></tr>
+  <tr><td><strong>JSON export and import</strong></td><td class="yes">✓</td><td class="yes">Free forever</td></tr>
+  <tr><td>Net-worth forecast: the projected line beyond today, on the trend chart and on an account's own chart</td><td class="yes">✓</td><td class="pro">Pro</td></tr>
+  <tr><td>Google Drive sync — one file in <em>your own</em> Drive, opt-in, no server of ours in the path</td><td class="yes">✓</td><td class="pro">Pro</td></tr>
 </table>
 
 
-<h2 id="live"><span class="num">04</span>From the running app</h2>
-<p class="sub">Real screenshots of OwnWorth running on an iOS simulator — seeded with two years of demo history (five accounts across HKD, USD, BTC, SGD, CNY; manual rate generations of 2024 and 2026). Nothing retouched: the exclusion banner and the totals are the app's own behaviour. Sync and import screens are still mockups below and get replaced here as each slice ships.</p>
+<h2 id="live"><span class="num">05</span>From the running app</h2>
+<p class="sub">Screenshots of OwnWorth running on an iOS simulator, seeded with a demo book across HKD, USD, SGD, CNY and BTC. Nothing retouched: the accuracy notice, the excluded-amount banner and the totals are the app's own behaviour.</p>
 <div class="grid screens">
-  <div class="screen"><img src="screens-live/01-dashboard.png" alt="Dashboard screenshot: net worth US$38,201.72 in USD, red banner reading Amounts at unknown rate are excluded: BTC 0.42, then a Net worth trend card showing a rising 12-month curve with range chips 1M, 3M, 12M, All, a footnote reading Excluded from the last point (16 Nov 2026): BTC — no rate in effect that day, and a Custom range disclosure"><h3>Overview</h3><p>Net worth rolled up in your base currency · your history as a curve — every point is the same honest total, computed with the rates that were in effect on its own date · a currency without a rate is named and <em>excluded</em>, never shown as zero</p></div>
-  <div class="screen"><img src="screens-live/05-snapshot.png" alt="Record balance sheet screenshot: HSBC Cheque preselected, As of 16 Nov 2026, amount field, footer noting the currency and that saving records a new snapshot while earlier ones stay in history"><h3>Record a balance</h3><p>The source of truth, recorded in seconds · account preselected, amount and as-of date are all it takes · every save adds history, nothing is overwritten</p></div>
-  <div class="screen"><img src="screens-live/02-rates.png" alt="Rates screen screenshot: explainer that each balance converts at the rate effective on its own as-of date and a rate stored the other way round is used as its inverse, then six manual rates — USD → CNY 7.1, USD → HKD 7.8 and USD → SGD 1.35 effective 1 November 2026, and the earlier generation USD → CNY 7.05, USD → HKD 7.75, USD → SGD 1.32 effective 1 November 2024"><h3>Rates &amp; prices</h3><p>Two generations of quotes on screen — the trend curve converts each historical point at the rate that was in effect <em>on its own date</em> · inverse built in · live feeds come in a later release and manual quotes still win</p></div>
-  <div class="screen"><img src="screens-live/06-add-rate.png" alt="New rate sheet screenshot: from-currency USD, to-currency HKD, rate 7.8, effective date, and the note One USD buys this many HKD"><h3>Add a rate</h3><p>Any currency pair, any date · the rate you record today is the rate history keeps for every earlier day until a newer quote supersedes it</p></div>
-  <div class="screen"><img src="screens-live/04-add-account.png" alt="New account sheet screenshot: name field, type picker set to Bank, three-letter currency code field with HKD placeholder"><h3>Add an account</h3><p>Bank · time deposit · brokerage · crypto · e-wallet · currency is a property of the account, so mixed-currency portfolios just work</p></div>
-  <div class="screen"><img src="screens-live/03-settings.png" alt="Settings screenshot: Workspace section with the workspace name and base currency USD and a note that changing the base re-reads the rates you have stored, then Export and import section with Export workspace and Import workspace rows"><h3>Settings</h3><p>Base currency is yours to choose · your entire book exports to JSON any time — free forever, no account required</p></div>
+  <div class="screen"><img src="screens-live/01-dashboard.png" alt="Dashboard screenshot: net worth total with the standing accuracy notice above it, an exclusion banner naming the currencies with no rate in effect, a trend card and a stacked composition card, then account rows grouped under company headers"><h3>Overview</h3><p>Your net worth rolled up in your base currency, with the accuracy notice standing above it · history as a curve — every point computed with the rates that were in effect on its own date · a currency without a rate is named and <em>excluded</em>, never shown as zero · accounts under collapsible company headers</p></div>
+  <div class="screen"><img src="screens-live/09-forecast.png" alt="Forecast screenshot: the net worth trend card showing a solid recorded curve running up to a dashed today divider and a dashed projected curve carried forward beyond it, a look-back range chip and a forward horizon chip selected, a Projected legend with a dashed swatch and the rates-in-force footnote below, under the standing accuracy notice and an exclusion banner naming the currencies with no rate in effect"><h3>Forecast</h3><p>Where the book is heading if nothing changes · a solid curve up to a today divider, a dashed curve carried beyond it · projected from your plans, maturities and premiums at the rates in force today, no growth assumed · pick a 3, 6, 12 or 24-month horizon · estimates, not advice</p></div>
+  <div class="screen"><img src="screens-live/05-snapshot.png" alt="Record balance sheet screenshot: account preselected, as-of date, amount field, optional note field, and a footer noting that saving records a new snapshot while earlier ones stay in history"><h3>Record a balance</h3><p>The source of truth, recorded in seconds · account preselected, amount and as-of date are all it takes, plus an optional note on this one balance · every save adds history, nothing is overwritten</p></div>
+  <div class="screen"><img src="screens-live/07-schedule.png" alt="Schedule sheet screenshot: maturity or premium kind, due date, and the optional amount or rate-and-term fields, with the account's own balance row behind it showing the dated schedule and a projected badge"><h3>Maturities &amp; premiums</h3><p>A schedule attached to the account it belongs to · your number wins; leave the amount out and give a rate and a term and the row labels the payout <em>projected</em> · adding or removing a schedule changes no balance, no total, no chart</p></div>
+  <div class="screen"><img src="screens-live/08-filter-sort.png" alt="Dashboard screenshot with the account-list controls open: search field, company filter, type filter and sort menu, over a flat filtered list, while the net worth total above is unchanged"><h3>Find it, order it</h3><p>Search by name or company, filter by company, filter by type, sort by company, amount or type · sorting flattens the company sections and the control says so · the headline total above is the whole book whatever the list below shows</p></div>
+  <div class="screen"><img src="screens-live/02-rates.png" alt="Rates screen screenshot: explainer that each balance converts at the rate effective on its own as-of date and a rate stored the other way round is used as its inverse, then the list of manual rates with effective dates and Manual chips, older generations of the same pair kept underneath"><h3>Rates &amp; prices</h3><p>Your quotes, with the dates they start to apply, older generations kept so history still converts · two generations of quotes on screen — the trend curve converts each historical point at the rate that was in effect <em>on its own date</em> · inverse built in</p></div>
+  <div class="screen"><img src="screens-live/06-add-rate.png" alt="New rate sheet screenshot: from-currency, to-currency, rate and effective date, with the note explaining how many units of the second currency one unit of the first buys"><h3>Add a rate</h3><p>Any currency pair, any date · the rate you record today is the rate history keeps for every earlier day until a newer quote supersedes it</p></div>
+  <div class="screen"><img src="screens-live/04-add-account.png" alt="New account sheet screenshot: name field, type picker including Insurance, currency code field, and optional company and note fields"><h3>Add an account</h3><p>Bank · time deposit · brokerage · crypto wallet · e-wallet · insurance · currency is a property of the account, so a mixed-currency book just works · company and note are optional, and they are what the grouping and the labels read</p></div>
+  <div class="screen"><img src="screens-live/03-settings.png" alt="Settings screenshot: workspace section with the name and base currency and a note that changing the base re-reads the rates you have stored, an app-lock section with a Require Face ID toggle, then an export and import section with Export workspace and Import workspace rows"><h3>Settings</h3><p>Base currency is yours to choose · Face ID lock on one toggle · your entire book exports to JSON any time — free forever, no account required</p></div>
 </div>
 
-<h2 id="screens"><span class="num">05</span>Screen mockups</h2>
-<p class="sub">Six screens that carry the product's promises — the behaviour to judge, shown rather than described.</p>
+<h2 id="screens"><span class="num">06</span>Screen mockups</h2>
+<p class="sub">Hand-drawn mockups of the behaviour to judge, shown rather than described. The live screenshots above are the current build; these carry the flows a still capture cannot.</p>
 <div class="grid screens">
   <div class="screen"><img src="screens/screen-1-dashboard.svg" alt="Dashboard mockup: net worth total, composition bar, rate-missing warning banner, account rows with balances, maturity countdown and stale flag"><h3>Dashboard</h3><p>Net worth rollup · rate-missing banner (never silently zeroed) · maturity countdown · stale snapshot flag</p></div>
-  <div class="screen"><img src="screens/screen-2-snapshot.svg" alt="Snapshot update mockup: as-of date, balance field, suggested balance from holdings with Use button, snapshot history bars, Save snapshot button"><h3>Balance snapshot</h3><p>The source of truth, recorded in seconds · holdings suggestion, user overridable · reference transactions never change it</p></div>
-  <div class="screen"><img src="screens/screen-3-chart.svg" alt="Chart mockup: solid look-back curve, today divider, dashed forecast, range chips with 12M selected, tooltip, composition strip"><h3>Charts</h3><p>Look-back solid + forecast dashed behind one “today” line · range chips, default 12 months · forecast assumptions disclosed</p></div>
-  <div class="screen"><img src="screens/screen-4-import-review.svg" alt="Import review mockup: pasted statement text, three proposed records with account and category pickers, confirm and discard buttons"><h3>Import review</h3><p>Apple Intelligence proposes on-device · every record retargetable · nothing saved until you confirm</p></div>
-  <div class="screen"><img src="screens/screen-5-sync-conflict.svg" alt="Sync conflict mockup: this device versus Kathy's Drive columns, per-field radio choices, auto-merged accounts list, merge and upload button"><h3>Sync conflict</h3><p>Same-account edits → side-by-side diff, pick per field · disjoint accounts auto-merged silently</p></div>
-  <div class="screen"><img src="screens/screen-6-rates.svg" alt="Rates mockup: live-rates section marked coming later, manual rates with effective dates and Manual chips, add manual rate button, rate resolution order explained"><h3>Rates &amp; prices</h3><p>Manual rates with effective dates · live section coming later · the 4-step resolution order shown to you</p></div>
+  <div class="screen"><img src="screens/screen-3-chart.svg" alt="Chart mockup: solid look-back curve, today divider, range chips with 12M selected, tooltip, composition strip"><h3>Charts</h3><p>Look-back curve with range chips, default 12 months · composition bands on the same dates · press and hold to read a single day</p></div>
+  <div class="screen"><img src="screens/screen-6-rates.svg" alt="Rates mockup: manual rates with effective dates and Manual chips, add manual rate button, rate resolution order explained"><h3>Rates &amp; prices</h3><p>Manual rates with effective dates · the resolution order shown to you: your quote, then its inverse, then excluded and named</p></div>
 </div>
 
 <footer>
-  OwnWorth · iOS 26+ · <a href="public/index.html">privacy · terms · subscription · support</a> · made by MCKH
+  OwnWorth · iOS 26+ · local-first, no account of ours, no backend of ours · <a href="public/index.html">privacy · terms · support</a> · made by MCKH
+  <p style="margin-top:6px">Support: ownworthsupport@googlegroups.com</p>
 </footer>
 
 </div><!-- /wrap -->
@@ -198,5 +189,6 @@ flowchart TD
     lineColor: "#64748b", fontSize: "14px"
   }});
 </script>
+
 </body>
 </html>
